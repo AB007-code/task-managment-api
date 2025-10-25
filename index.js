@@ -34,6 +34,16 @@ app.put("/addtask", (req, res, next) => {
   task = [...task];
   res.send(task);
 });
+// To delete the data
+app.delete("/addtask", (req, res, next) => {
+  task = task.filter((el) => {
+    if (el.id != req.body.id) {
+      return el;
+    }
+  });
+  task = [...task];
+  res.send(task);
+});
 
 app.listen(3000, () => {
   console.log("Server is running on http://localhost:3000");
